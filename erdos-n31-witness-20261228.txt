@@ -1,0 +1,14 @@
+Upper bound a(31) <= 491549736 and explicit sum-distinct witness set
+S_31 for OEIS A276661, 28 Dec 2026. NOT submitted externally.
+Construction: lag-7 iterated lift from S_30 (a276661_2.txt):
+c = max(S_30) - max(S_23) = 246775563 - 2001390 = 244774173 (c in S_30),
+S_31 = {c} U {c+s : s in S_30}. Conway-Guy A005318(31) = 521203175;
+491549736 beats it by 5.69%. Optimality is not claimed.
+Verification: exact C half-range bitset DP (erdos-half-bitset-verifier.c):
+subset sums <= total/2 tracked, popcount = 1073741824 = 2^30, equal to
+meet-in-the-middle count of subsets with sum <= total/2; duplicates
+above total/2 would complement to duplicates below it. Hence all
+2^31 = 2147483648 subset sums are distinct. Controls {3,5,6,7} pass,
+{1,2,3} correctly rejected, S_24 and S_30 witnesses re-verified exact.
+
+n=31, max=491549736, sum=14742383026: {244774173, 367657333, 429349045, 460321033, 475870626, 483677222, 487580520, 489548346, 490540493, 491040757, 491293021, 491420219, 491483818, 491516172, 491532640, 491541021, 491545285, 491547417, 491548526, 491549108, 491549402, 491549549, 491549635, 491549678, 491549690, 491549696, 491549702, 491549716, 491549721, 491549726, 491549736}
